@@ -1,0 +1,181 @@
+{
+  "version": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "parallelism": 4,
+  "modules": {
+    "SevenRoot": {
+      "start_s": 5.375,
+      "finish_s": 19.092,
+      "duration_s": 13.717,
+      "dependencies": [],
+      "sha256": "ad9d501e79a1882544257ba1fa8fd6a32121e6bbc9bc3de5b605485cb0ff97e2",
+      "guards": []
+    },
+    "LocalGraph": {
+      "start_s": 19.099,
+      "finish_s": 49.377,
+      "duration_s": 30.278,
+      "dependencies": [
+        "SevenRoot"
+      ],
+      "sha256": "df1822dd0548473e25652e19a0554d7303cdcbcef47ca03aada0826b09aee1c1",
+      "guards": []
+    },
+    "Basis": {
+      "start_s": 19.095,
+      "finish_s": 90.204,
+      "duration_s": 71.109,
+      "dependencies": [
+        "SevenRoot"
+      ],
+      "sha256": "2cf5c5e3c236e39efd90a181b973c7e99725150a534a60eea15540a952ceab8a",
+      "guards": []
+    },
+    "TransferLocal": {
+      "start_s": 19.095,
+      "finish_s": 104.922,
+      "duration_s": 85.827,
+      "dependencies": [
+        "SevenRoot"
+      ],
+      "sha256": "d0f9bf00d4f5e9c8d68e4a4a0cb1702f02721b4958da68ea77bbdf1bd4d42585",
+      "guards": []
+    },
+    "Envelope": {
+      "start_s": 49.385,
+      "finish_s": 117.108,
+      "duration_s": 67.723,
+      "dependencies": [
+        "SevenRoot"
+      ],
+      "sha256": "bacfe17905fbca9364df4cf12cede05fbedde60ead1a125ccb9a0f9fb1b92c8d",
+      "guards": []
+    },
+    "SevenBase": {
+      "start_s": 19.095,
+      "finish_s": 435.767,
+      "duration_s": 416.672,
+      "dependencies": [
+        "SevenRoot"
+      ],
+      "sha256": "bd27ccd756b17418f2e55b666c9204c0eef6f61369adf6da97c9be61705c0802",
+      "guards": []
+    },
+    "SevenTables": {
+      "start_s": 435.773,
+      "finish_s": 490.297,
+      "duration_s": 54.524,
+      "dependencies": [
+        "SevenBase"
+      ],
+      "sha256": "cacfdc2eab6bc246790b7e1fe05d3c72eb8574f033e5307df252063e30a83d47",
+      "guards": []
+    },
+    "SevenData": {
+      "start_s": 490.3,
+      "finish_s": 689.108,
+      "duration_s": 198.808,
+      "dependencies": [
+        "SevenTables"
+      ],
+      "sha256": "3a061598ae2391cba2d7d58da2ea69c48f3ef1df75d18388f2e13157b15f3b94",
+      "guards": []
+    },
+    "SevenCheck1": {
+      "start_s": 435.774,
+      "finish_s": 931.916,
+      "duration_s": 496.142,
+      "dependencies": [
+        "SevenBase"
+      ],
+      "sha256": "0a434d3bbb303c25df1c3e8abca86361f9a0646aa23ade10c3138c9e6ec1c130",
+      "guards": []
+    },
+    "SevenCheck0": {
+      "start_s": 435.774,
+      "finish_s": 956.437,
+      "duration_s": 520.663,
+      "dependencies": [
+        "SevenBase"
+      ],
+      "sha256": "c750aab1d54d69f4c5ee55ef3d2cff5a9f46a98c34a40705f4e4f30a2ea7cba8",
+      "guards": []
+    },
+    "SevenCheck2": {
+      "start_s": 490.3,
+      "finish_s": 1077.345,
+      "duration_s": 587.045,
+      "dependencies": [
+        "SevenTables"
+      ],
+      "sha256": "b262e8114237fc92e05d81e6460457b5cc838d48918004a140cc46a289d1419a",
+      "guards": []
+    },
+    "SevenCheck3": {
+      "start_s": 689.119,
+      "finish_s": 1239.699,
+      "duration_s": 550.58,
+      "dependencies": [
+        "SevenData"
+      ],
+      "sha256": "73ac80af89a13c66bc7350e514975e332501bfd48edfba61bb2a65125967c455",
+      "guards": []
+    },
+    "SevenCheck4": {
+      "start_s": 931.923,
+      "finish_s": 1747.75,
+      "duration_s": 815.827,
+      "dependencies": [
+        "SevenData"
+      ],
+      "sha256": "01d6ac5123b3d7bc7b118657771b48c4f367c83627041465c836f10936dd3bb5",
+      "guards": []
+    },
+    "GuardFull": {
+      "start_s": 1747.752,
+      "finish_s": 1762.334,
+      "duration_s": 14.582,
+      "dependencies": [
+        "SevenCheck0",
+        "SevenCheck1",
+        "SevenCheck2",
+        "SevenCheck3",
+        "SevenCheck4"
+      ],
+      "sha256": "8e463a5bbc04f525a16e53cc29cd8c06c85798484d10e59da5c866c2572f3e05",
+      "guards": [
+        "OMA.solution"
+      ]
+    },
+    "Assembly": {
+      "start_s": 1762.335,
+      "finish_s": 1768.425,
+      "duration_s": 6.09,
+      "dependencies": [
+        "GuardFull",
+        "TransferLocal",
+        "Envelope",
+        "Basis",
+        "LocalGraph"
+      ],
+      "sha256": "1d7c6bab76a37562973ca0756b2f3c0b02f6bbd0a5b4efe0ac91395a7e1c3b29",
+      "guards": [
+        "PrefixEstimates.high",
+        "PrefixEstimates.light",
+        "PrefixEstimates.assembled",
+        "PrefixEstimates.peak",
+        "PrefixEstimates.negative",
+        "PrefixEstimates.scalar",
+        "PrefixEstimates.support",
+        "PrefixEstimates.envelope",
+        "PrefixEstimates.region",
+        "OMA.solution",
+        "TransferProof.graphTransfer"
+      ]
+    }
+  },
+  "started_utc": "2026-12-14T20:15:35Z",
+  "passed": true,
+  "elapsed_s": 1768.426,
+  "wall_s": 1768.413,
+  "cpu_s": 3600.881
+}

@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in,headheight=15pt,headsep=20pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{153551}
+\definecolor{teal}{HTML}{096861}
+\definecolor{ink}{HTML}{152A3B}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Friendly Partitions of Sufficiently Large 7-Regular Graphs},pdfauthor={Sid Gudavalli}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}Friendly partitions in degree seven}
+\fancyhead[R]{\small\sffamily\color{teal}Research draft \quad 14 December 2026}
+\fancyfoot[L]{\small\sffamily\color{navy}Computer-assisted proof \enspace / \enspace For review}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\de}{\mathrm d}
+\newcommand{\pp}{\mathord{+}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\stitle}[1]{\section[#1]{\sffamily\color{navy}#1}}
+\newcommand{\subt}[1]{\subsection*{\normalsize\sffamily\color{teal}#1}}
+\newcommand{\parthead}[1]{\par\medskip\noindent\textbf{\color{navy}#1}\enspace}
+\newcommand{\fn}[1]{\texttt{\detokenize{#1}}}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\color{ink}
+
+\thispagestyle{empty}
+\noindent{\sffamily\bfseries\color{teal} GRAPH THEORY \quad / \quad RESEARCH DRAFT FOR REVIEW}\hfill
+{\small\sffamily 14 December 2026}
+\par\vspace{12pt}
+\noindent{\fontsize{25}{29}\selectfont\bfseries\color{navy}Friendly Partitions of Sufficiently\\[2pt]Large 7-Regular Graphs\par}
+\medskip\noindent{\large\sffamily\color{teal}Sid Gudavalli \quad {\normalsize Computer-assisted proof developed with OpenAI Codex}}
+\par\medskip\noindent\textcolor{teal}{\rule{\linewidth}{.8pt}}
+\medskip
+\noindent A friendly partition divides a graph into two nonempty parts so that each vertex has at least as many neighbors in its own part as in the other. DeVos asked whether every fixed degree admits only finitely many regular graphs without such a partition \cite{devos}. We address degree seven. For background see Ban and Linial \cite{ban} and the degree-five and degree-eight results of Lin and Zeng \cite{lin}. All graphs here are finite, simple and undirected.
+
+\begin{theorem}\label{thm}
+There exists an integer $n_0$ such that every $7$-regular graph on at least $n_0$ vertices has a partition into two nonempty induced subgraphs of minimum degree at least four.
+\end{theorem}
+
+\subt{How the contradiction works}
+Suppose there are arbitrarily large exceptions. A small set of $u$ vertices in any such graph spans at most $3u-6$ edges for $3\le u\le n/4$. We construct small sets forced to span at least $3.001u-o(u)$ edges. The excess $0.001u$ is useful because the construction makes asymptotically negligible errors.
+
+We start at a cut of least width among cuts whose two sides can each be peeled by removing vertices of remaining degree at most three. Interleaving two peeling orders forces many edges between their prefixes. To count edges \emph{within} those prefixes, we try to lower the width along a different route. An interval of one order is reorganized using correlated Gaussian labels, while a prefix of the opposite order pays for the largest temporary increase in width. The failure of each such attempt improves a lower bound on the internal density. Counting edges in excess of one per vertex on cyclic components controls the cost of the reordering.
+
+The initial bound uses pairs of Gaussian variables. The decisive improvement compares the joint law at a vertex and all its neighbors, then delays selected vertices that have too few selected neighbors. Three graph counts suffice to sum the resulting estimates. This argument needs no assumption about girth, connectivity or spectral expansion.
+
+\subt{Status and reproducibility}
+The theorem gives no explicit $n_0$. A separate Lean 4 proof of the theorem passed local checks. Independent review and Left to Solve verification are pending. The \href{https://github.com/siddsg7/friendly-partitions}{project repository} contains both the formal proof and the numerical certificate for this paper.
+
+\newpage
+\stitle{The cut and its two orders}\label{sec:cut}
+Write $e(S)$ for the number of edges induced by $S$, $e(S,T)$ for edges between disjoint sets, and $d_S(v)$ for the number of neighbors in $S$. An \emph{exception} is a nonempty $7$-regular graph without a friendly partition. Call a nonempty set inducing minimum degree at least four a \emph{core}. A set is \emph{coreless} exactly when every nonempty induced subset has a vertex of degree at most three. Repeatedly removing such a vertex gives a \emph{peeling order}. In particular, a coreless set of size $s\ge3$ spans at most $3(s-3)+3=3s-6$ edges.
+
+\begin{lemma}\label{small}
+In an exception any two cores meet in at least two vertices. Every set of at most $n/4$ vertices is coreless.
+\end{lemma}
+\begin{proof}
+Two disjoint cores could be pinned to opposite sides of a cut of minimum width subject to those pins, where width is the number of crossing edges. Each unpinned vertex would have at least four neighbors on its own side, since otherwise moving it would lower the width. This gives a friendly partition. A unique common vertex would require eight distinct neighbors.
+
+For a core of size $s\le n/4$, the complement must therefore be coreless. The width is at most $3s$ by the core condition. It is at least $7(n-s)-2(3(n-s)-6)=n-s+12$ by counting from the complement, a contradiction.
+\end{proof}
+
+A cut is \emph{legal} if both shores are coreless. A maximum cut is legal, since every same-side degree is at most three. Work henceforth in an exception unless otherwise stated. Fix a minimum-width legal cut $(A,B)$ and write $c$ for its width.
+
+\parthead{Relation to cutwidth.}
+In an exception, $c$ equals the minimum, over vertex orders, of the largest width of a prefix cut. In any order consider the first prefix whose complementary suffix is coreless. The previous suffix contained a core. A core in the new prefix would meet that core in at most the last added vertex. Thus this cut is legal. Conversely, starting at a legal cut, peeling either shore to the other strictly lowers the width at each step. Reverse the first path and append the second to get the required vertex order.
+
+\begin{lemma}[Interleaving]\label{inter}
+In an exception, given lists of distinct vertices in the two original shores of a legal cut, one can move the two lists across, in their respective orders, until either list ends, keeping the cut legal after each single move or simultaneous exchange.
+\end{lemma}
+\begin{proof}
+At a current legal cut $(A',B')$ let $u\in A'$ and $v\in B'$ be the next vertices. If either can move alone, do so. Otherwise $A'\cup\{v\}$ and $B'\cup\{u\}$ both contain cores. Every pair of such cores must contain both $u$ and $v$ by Lemma~\ref{small}. Removing $u$ from $A'\cup\{v\}$ and $v$ from $B'\cup\{u\}$ therefore leaves both coreless. This is the exchange. In this last case $uv$ is an edge, since otherwise $u$ would require eight distinct neighbors.
+\end{proof}
+
+\parthead{Defects and sizes.}
+A vertex with at most three neighbors on its original shore is a defect. Each shore is nonempty since the whole graph contains a core. Each has a defect, and no defect can move alone legally by minimality of $c$. Applying the exchange proof to any two opposite defects shows they are adjacent, and each has exactly three own neighbors since it belongs to a core on its own shore enlarged by the other defect. Thus there are at most four defects per shore. A shore of size $a$ has width at most $4a$. The opposite shore spans at most $3(n-a)$ edges, so the width is at least $n-a$. In particular $a\ge n/5$.
+
+\parthead{Cost convention.}
+Moving $I\subseteq A$ alone changes the width by
+\[
+ C_A(I)=\sum_{v\in I}(2d_A(v)-7)-2e(I).
+\]
+For simultaneous moves $I\subseteq A$ and $J\subseteq B$, the change is $C_A(I)+C_B(J)+2e(I,J)$. These identities count the change for each edge.
+
+\subt{Reordering a peeling order}
+Suppose from now on that exceptions exist along a sequence with orders $n\to\infty$. On each shore direct own edges from earlier to later in any peeling order. Respecting the directions preserves the peeling property. Ancestors of a vertex reach it by directed paths, including the length-zero path.
+
+At top level choose a target with the most unprocessed ancestors. To finish a target, recursively finish an unprocessed incoming neighbor with the most unprocessed ancestors, recomputing the choice after each return. Once there are no such neighbors left, output the target and mark it processed. Repeat at top level until the shore is exhausted. The recursion respects the directions. Each call outputs exactly the unprocessed ancestors of its root at entry, since no path from an unprocessed ancestor can pass through a processed vertex.
+
+\begin{lemma}\label{terminal}
+For any $t\to\infty$ with $t=o(n)$ and fixed $C>0$, uniformly in prefixes of length at most $Ct$, only $o(t)$ vertices have no later neighbor within the prefix. Consequently any interval ending by rank $Ct$ has $o(t)$ connected components.
+\end{lemma}
+\begin{proof}
+Each completed call has a later neighbor among its outputs for every output except its root. Thus only completed top-level roots and completed child roots at waiting calls on the active path can contribute. On that path, a descent after a completed child enters a call no larger than the first child's output, by the maximizing choice and the fact that remaining ancestor sets only shrink. It therefore has at most half the enclosing call's original size. At the first such descent the new size is at most $Ct$. There are $O(\log t)$ such descents and at most seven completed children per waiting call, including the innermost one.
+
+For each fixed $K$, all top-level calls starting by rank $Ct$ have size greater than $K$ for large $n$. Otherwise all remaining ancestor sets have size at most $K$, so every remaining vertex lies within distance $K$ of a remaining source. Each source was a defect or touches an already processed vertex. The radius-$K$ neighborhoods of at most $4+7Ct$ sources contain $o(n)$ vertices, which cannot cover the remaining shore. Hence there are $o(t)$ completed top-level calls. The last vertex of each interval component has no later neighbor in the prefix through the end of the interval.
+\end{proof}
+
+
+\stitle{The density increase}\label{densityinc}
+
+Use the two reordered lists throughout. Denote their prefixes by $P_x\subseteq A$ and $Q_y\subseteq B$. Write $w(v)$ for the original own degree minus four and $\partial(v)$ for three minus the number of later own neighbors. Let $W,D$ be their sums over a specified set. There are $1+w(v)+\partial(v)$ earlier neighbors on the same shore. Thus, for example,
+\begin{equation}\label{prefix}
+ e(P_x)=x+W(P_x)+D(P_x),\quad C_A(P_x)=-x-2D(P_x),\quad
+ W(P_x)+2D(P_x)\le 2x .
+\end{equation}
+The last inequality counts the edges going to later vertices. We prove increasingly strong assertions $\mathcal P(m)$ that for every $t\to\infty$ with $t=o(n)$ both $W(P_t)$ and $W(Q_t)$ are at least $mt-o(t)$. For any fixed $C$ this gives a uniform additive $o(t)$ error for every prefix length $u\le Ct$. Indeed a violating subsequence would have $u$ comparable to $t$, as the weights are bounded. The defect bound gives $\mathcal P(0)$.
+
+\subt{Where to try a different order}
+Assume $\mathcal P(m)$. Interleave the two orders legally and record every state after a single move or exchange. When the moved sets are $P_x,Q_y$, minimality and \eqref{prefix} give
+\begin{equation}\label{pair}
+ e(P_x,Q_y)\ \ge\ (x+y)/2+D(P_x)+D(Q_y).
+\end{equation}
+For $x,y=O(t)$ the left side is at most $(3-m)\min(x,y)+o(t)$ by counting all original crossing incidences at the smaller prefix. In particular with $d_*=5-2m$,
+\[
+ x\le d_* y+o(t),\qquad y\le d_*x+o(t).
+\]
+
+For a proposed new bound $M>m$, suppose $W(P_t)\le Mt$ along a subsequence. Choose a positive coefficient $\rho$ from a table specified below. Define
+\[
+ N_0=-t+(d_*-1)x+d_*y,\qquad E_0=Mt-2x.
+\]
+Stop at the first recorded state at which $N_0+\rho E_0\ge0$. In each row $1-\rho M>0$ and $d_*-1-2\rho>0$. The expression starts negative, is increasing in both coordinates, and crosses within $O(t)$ moves, since both shores have linear size. Each increment is bounded. With $X=x/t$ and $J=y/t$, the limiting relations are
+\begin{align}
+ J&=\frac{1-(d_*-1)X-\rho(M-2X)}{d_*}+o(1),\label{cross}\\
+ \frac{1-\rho M}{d_*^2+d_*-1-2\rho}-o(1)
+ &\le X\le \frac{1-\rho M}{d_*-2\rho}+o(1).\label{domain}
+\end{align}
+All rows have $0<X<1/2$ and $M-2X>0$ bounded away from zero. These are strict bounds on the limiting interval. In particular $x$ and $y$ are both of order $t$, by $x\le d_*y+o(t)$.
+
+\subt{The cost of an interval}
+Let $Y=P_t\setminus P_x$ and $b=e(P_x,Y)$. Put
+\[
+ h(v)=w(v)+d_{Q_y}(v),\quad
+ C(S)=\sum_{v\in S}(2h(v)+1)-2e(S),\quad N=C(Y).
+\]
+Here $S\subseteq Y$ and $C$ charges in advance for \emph{all} contacts with $Q_y$. Define the positive component excess
+\[
+ E(S)=\sum_{F\ \mathrm{component\ of}\ G[S]}\max\{0,e(F)-|F|\},
+ \qquad E=E(Y).
+\]
+A connected component contributes its number of independent cycles minus one if this is positive. Tree components are the only ones for which $e(F)-|F|<0$. By Lemma~\ref{terminal} their number in $Y$ is $o(t)$. Counting earlier neighbors gives
+\begin{align*}
+ e(Y)&=|Y|+W(Y)+D(Y)-b,\\
+ E&=W(P_t)+D(P_t)-W(P_x)-D(P_x)-b+o(t),\\
+ N&=-t+x-2D(P_t)+2D(P_x)+2b+2e(Y,Q_y).
+\end{align*}
+By \eqref{pair}, $e(Y,Q_y)\le (3-m)y-(x+y)/2-D(P_x)-D(Q_y)+o(t)$. Consequently, with $R=(2-m)x-b+D(P_t)$,
+\begin{equation}\label{slack}
+ E\le E_0+R+o(t),\qquad
+ N\le N_0-2R+o(t)=-\rho E_0-2R+o(t).
+\end{equation}
+Indeed $b\le2x-W(P_x)-2D(P_x)$, whence $R\ge-o(t)$. Also $D(P_t)\le t+o(t)$ by \eqref{prefix}, so $R\le2t+o(t)$. In particular $N$ is strictly negative by a linear margin.
+
+\begin{lemma}[Required peak]\label{peak}
+At the minimum legal cut of an exception, for any $Y\subseteq A$, using the above charges with a fixed opposite prefix $Q_y$, if $C(Y)<0$ then every ordering of $Y$ has a prefix of cost at least $y$.
+\end{lemma}
+\begin{proof}
+Restart at the original minimum legal cut. Interleave the proposed order with $Q_y$ using Lemma~\ref{inter}. At any state with prefix $S$ of the first list and $j$ opposite moves, the width change is at most $C(S)-j$. If the first list ends, the width drops strictly. If the opposite list ends, $C(S)\ge y$ is necessary.
+\end{proof}
+
+We will produce an ordering with peak strictly smaller than $y$. This excludes any subsequence with $W(P_t)\le Mt$. Interchanging the shores, still using the same old bound $m$, proves $\mathcal P(M)$.
+
+\stitle{A Gaussian ordering and the first 23 steps}\label{basic}
+
+Let $\Phi,\phi$ be the standard normal distribution function and density. For $0<p<1$, put $z_p=\Phi^{-1}(p)$ and
+\[
+ K_0=0.3546,\qquad k(p)=K_0\exp(-z_p^2/2),\qquad k(0)=k(1)=0.
+\]
+\begin{lemma}\label{gauss}
+On a graph $Y$ of order $O(t)$ and maximum degree seven, give vertices uniformly bounded real charges $a_v$. For $C(S)=\sum_{v\in S}a_v-2e(S)$, $N=C(Y)$ there is an ordering with peak at most
+\begin{equation}\label{basicpeak}
+ \max_{0\le p\le1}\{pN+k(p)E(Y)\}+o(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Strip vertices of degree zero or one to leave the possibly empty $2$-core $K$. The stripped vertices form trees, each either a whole component or attached by one edge to $K$. Indeed a cycle or a path between two attachments would have survived. Stripping preserves edges minus vertices on components with a cycle, so $E(Y)=e(K)-|K|$.
+
+On $K$, for each vertex $v$ take the endpoint distribution $\nu_v$ of a walk of length uniform in $\{1,\ldots,L\}$. Take the first step uniformly and each later step uniformly excluding immediate reversal. Using independent standard normals $Z_a$ indexed by vertices of $K$, form the standard normal
+\[
+ X_v=\sum_a\sqrt{\nu_v(a)}\,Z_a .
+\]
+For adjacent vertices of degrees $i,j$ in $K$ the correlation is bounded below by
+\begin{equation}\label{corr}
+ (1-1/L)r_{ij},\qquad
+ r_{ij}=\frac{\sqrt{i-1}+\sqrt{j-1}}{\sqrt{ij}}.
+\end{equation}
+For each length less than $L$ pair walks from the first vertex avoiding the second on the first step with walks starting at the second and prepending the edge. The probability ratio is $i/[j(i-1)]$. The sum of geometric means at this length is $\sqrt{(i-1)/(ij)}/L$. The reverse pairing is disjoint because of the first steps. Grouping by endpoint and using Cauchy--Schwarz proves \eqref{corr}.
+
+Select $v$ when $\Phi(X_v)\le p$. For correlation $r\ge0$, the probability the two indicators differ is at most $\arccos(r)\exp(-z_p^2/2)/\pi$. Indeed differentiation of the bivariate lower-tail probability with respect to correlation gives the bivariate density at the two thresholds. This follows by integrating the mixed spatial derivative of the density. Integrating twice the density at $(z_p,z_p)$ from $r$ to one gives the disagreement probability, with exponential factor at most $\exp(-z_p^2/2)$.
+
+Writing $\theta_i=\arcsin(1/\sqrt i)$ gives $r_{ij}=\sin(\theta_i+\theta_j)$. On $[1/7,1/2]$ the function $\pi/4-\arcsin\sqrt u$ is convex by differentiation. Its chord and the endpoint check $\arccos(2\sqrt6/7)<(5/7)K_0\pi$ give
+\[
+ \frac{\arccos r_{ij}}{\pi}\le K_0(1-1/i-1/j).
+\]
+The right side sums to $K_0E(Y)$ on $K$. Uniform continuity handles the factor $1-1/L$.
+
+Each attached tree initially follows its attachment vertex. To bound dependence, detach deepest rooted subtrees of size at least $H$ one at a time, recalculating sizes. Each detached piece has at most $7H$ vertices, and the retained trees at any vertex together have at most $7H$ vertices. Give each detached piece an independent uniform label for its selection quantile. Treat pure tree components identically, including their residual pieces. At most $|Y|/H$ tree edges are cut. Thus all marginals equal $p$, and expected cost is $pN$ plus the total disagreement probabilities, as follows by expanding each edge term. This gives the expression inside \eqref{basicpeak} up to errors vanishing relative to $t$ as $H,L\to\infty$.
+
+For fixed $H,L$, on any fixed finite mesh of $p$ the variance of each cost and each selected size is $O_{H,L}(t)$ by counting pairs sharing random inputs. A realization exists with all deviations $o(t)$, by Chebyshev's inequality. Between mesh points the number of changes is bounded by mesh width times $|Y|$ plus $o(t)$. Every insertion has bounded cost. Sorting by label, breaking ties arbitrarily within each mesh increment, proves the claim by first taking $t$ large and then refining the mesh and increasing $H,L$. Equivalently each prescribed positive error times $t$ is attainable for all sufficiently large $t$.
+\end{proof}
+
+
+\subt{First stage of the induction}
+Put $e=M-2X$ and $r=R/t$. By \eqref{slack} and Lemma~\ref{gauss}, the peak divided by $t$, less $J$, is at most
+\begin{equation}\label{aff}
+ \max_{p\in[0,1]} \{ k(p)(e+r)-p(\rho e+2r)\}
+ -\frac{1-(d_*-1)X-\rho e}{d_*}+o(1).
+\end{equation}
+The main expression is convex in $(X,r)$ as a maximum of affine functions, so it suffices to check both endpoints in \eqref{domain} and $r=0,2$. We use limiting intervals since the error tends to zero and the margins are strict.
+
+Define $G(v)=\max_p(k(p)-vp)$. The maximum in \eqref{aff} is $(e+r)G((\rho e+2r)/(e+r))$. Differentiate to get $k'(p)=-K_0\sqrt{2\pi}\,z_p$. For $0\le v\le 2$, set $u=v^2/(4\pi K_0^2)$. Substituting the maximizer and expanding gives
+\begin{align}
+ G(v)&=K_0e^{-u}-v\Phi\big(-v/(K_0\sqrt{2\pi})\big)\notag\\
+ &=K_0\left[1+\sum_{j\ge1}\frac{(-1)^{j+1}u^j}{(2j-1)j!}\right]-v/2.\label{gain}
+\end{align}
+The bracket has derivative $\int_0^1\exp(-us^2)\,\de s>0$. Replace $\pi$ in $u$ by $3.14159$ and truncate at $j=21$ for an upper bound, since the new $u<3$ and the remaining tail alternates with decreasing magnitudes.
+
+Starting at $m=0$, use successive pairs $(10000M,1000\rho)$ below. The old $m$ in each subsequent row is the preceding $M$.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$(5400,748)$&$(6900,585)$&$(7900,528)$&$(8600,486)$&$(9100,454)$\\
+$(9450,430)$&$(9700,412)$&$(9900,399)$&$(10050,388)$&$(10160,380)$\\
+$(10260,374)$&$(10330,369)$&$(10390,365)$&$(10440,361)$&$(10470,358)$\\
+$(10500,357)$&$(10520,355)$&$(10530,354)$&$(10540,353)$&$(10550,352)$\\
+$(10555,351)$&$(10558,351)$&$(10560,351)$&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rational script \fn{density.py} checks all 92 corners with margin exceeding $0.000016$. It checks the lower bound on $\pi$ using Machin's formula and the endpoint angle bound by the degree-eight upper Taylor polynomial for the cosine. Thus Lemma~\ref{peak} gives $\mathcal P(1.056)$ after these steps.
+
+\stitle{Three counts on the interval}\label{counts}
+
+Use the same construction for $m\ge 1.056$. Write $K$ for the $2$-core of $Y$, $d_v=d_K(v)$ for $v\in K$ and $B_0=(2-m)x$. A vertex of $K$ with at least one neighbor in $Y\setminus K$ is called \emph{flagged}. Write $f$ for their number. Define
+\[
+ H=\{v\in K:d_v\ge6\},\qquad I=K\setminus H,\qquad
+ \omega_{uv}=1-1/d_u-1/d_v\quad(uv\in \mathcal E(K)),
+\]
+where $\mathcal E$ denotes the edge set. Write $E=e(K)-|K|$ as before. Let
+\[
+ Z=e(H)-\tfrac72 |H|-.69\sum_{uv\in \mathcal E(G[I])}\omega_{uv}.
+\]
+The three inequalities that will be used are
+\begin{equation}\label{resources}
+ E\le E_0+R+o(t),\qquad f\le B_0+o(t),\qquad
+ Z\le B_0-\tfrac12(t-x)+o(t).
+\end{equation}
+
+The first is \eqref{slack}. For the second, each attached tree has one edge into $K$. Except for $o(t)$ trees, this edge points toward $K$ in the peeling orientation. Otherwise the last vertex of the tree has no later neighbor in $Y$, contradicting Lemma~\ref{terminal} if there are too many. In a tree pointing toward $K$, its earliest vertex has an earlier own neighbor unless it is an original defect. This neighbor must lie in $P_x$. Different trees use different edges, so $f\le b+o(t)\le B_0+o(t)$.
+
+\begin{lemma}\label{subset}
+For $L\subseteq Y$ let $a_L$ count edges directed from $Y\setminus L$ into $L$. Then
+\[
+ |L|/2\le b+a_L+.69 E(L)+o(t).
+\]
+\end{lemma}
+\begin{proof}
+Counting all earlier neighbors in $L$ gives
+\[
+ C_A(L)=-|L|-2D(L)+2e(P_x,L)+2a_L\le-|L|+2b+2a_L .
+\]
+For fixed $\epsilon>0$, take the opposite prefix $Q_j$ of size $j=\lceil K_0E(L)+\epsilon t\rceil$. It fits since $j=O(t)$. If $C_A(L)+2e(L,Q_j)<0$, Lemma~\ref{gauss} with these adjusted charges gives an order of peak at most $K_0E(L)+o(t)<j$, contradicting Lemma~\ref{peak}. Therefore $-C_A(L)\le 2(3-m)j+o(t)$ by $\mathcal P(m)$. Let $\epsilon$ decrease to zero and use $(3-1.056)K_0<.69$. The argument holds along any sequence of choices of $L$.
+\end{proof}
+
+Take $L=Y\setminus H$. Then $a_L\le3|H|-e(H)$ since each internal edge of $H$ consumes one outgoing incidence. Adding attached trees to $I$ preserves its positive component excess. On a component $F$ of $I$ the sum of the $\omega$ weights is
+\[
+ e(F)-\sum_{v\in F}d_F(v)/d_v\ \ge\ e(F)-|F|.
+\]
+All $\omega$ are nonnegative, so the sum over $I$ bounds $E(L)$ from above. Substituting into Lemma~\ref{subset} proves the third inequality in \eqref{resources}.
+
+\stitle{A local change to the Gaussian order}\label{order}
+
+In the interval $Y$, $h(v)=w(v)+d_{Q_y}(v)$ is between zero and three. Indeed the only negative $w$ is $-1$ at a defect, and each defect is adjacent to the first opposite vertex, which is itself a defect. Here $y\ge1$. The upper bound counts the seven available neighbors. For $v\in K$ put $d=d_v$. An unflagged vertex has type $(d,l)$ with
+\[
+ l=\min\{h(v),\lfloor d/2\rfloor\},\qquad
+ \max(0,d-4)\le l\le\lfloor d/2\rfloor.
+\]
+Flagged vertices have type $(d,-1)$ for $2\le d\le6$. There are 17 types. Use the same Gaussian labels and tree pieces as in Lemma~\ref{gauss}. At parameter $p$ initially select $v\in K$ at quantile
+\[
+ P_v=p+\delta_v,\qquad
+ \delta_v=\Delta_{d,l}\max\left(0,\min\left(1,\frac{p-.20}{.08},\frac{.68-p}{.16}\right)\right).
+\]
+The only nonzero values are
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+$(d,l)$ & $(2,0)$&$(3,0)$&$(4,0)$&$(4,1)$&$(5,1)$&$(6,2)$\\
+$\Delta_{d,l}$ & .140&.050&.050&.040&.040&.030\\
+\bottomrule
+\end{tabular}
+\end{center}
+Vertices outside $K$ use quantile $p$. An uncut attached tree follows its flag's \emph{initial} label, even if the flag is subsequently deleted.
+
+\parthead{Deletion rule.}
+Write $y_v$ for the initial selection indicator and $s_v$ for the number of initially selected neighbors in $K$. Use these same initial counts for all deletions.
+\begin{itemize}
+\item For $l\ge1$, delete a selected vertex if $s_v\le l$.
+\item For a flagged vertex of degree $d\ge5$ in $K$, delete it if selected and $s_v\le d-4$.
+\item At type $(2,0)$, delete if the label quantile is in $(p,P_v]$ and $s_v=0$.
+\item Leave all other selections unchanged.
+\end{itemize}
+All cutoffs are continuous and increasing, with slope between $.125$ and $2.75$. The final selections are nested. In particular a vertex of type $(2,0)$ is retained when its label quantile is at most $p$, or at most $P_v$ with $s_v\ge1$. At $p=0$ the set is empty almost surely and at $p=1$ it is all of $Y$. The concentration and sorting argument of Lemma~\ref{gauss} still applies. A change requires a quantile crossing at the vertex or a neighbor, so the expected number of changes in a mesh cell of width $\eta$ is $O(\eta t)$. Fixed walk radius and fixed tree chopping size still give bounded dependence. Thus a uniform upper bound on expected costs gives an order satisfying that bound up to $o(t)$ in the successive limits.
+
+\subt{Bounding the saving from deletion}
+Put $a_v=2h(v)+1$. Before deletion the expected cost less $pN$, apart from the chopped edges, equals
+\begin{equation}\label{centered}
+ \sum_{v\in K}\big[(a_v-d_v)\delta_v+\E\, y_v(d_v-s_v)\big].
+\end{equation}
+Indeed every directed incidence contributes the probability of selecting its tail and missing its head. The two directions sum to the disagreement probability. The shift terms collect the changes in the marginals.
+
+Deleting a selected unflagged vertex saves $a_v-2s_v$ in isolation. A flag with $q$ tree neighbors has $a_v-2q\ge2d_v-7$, since its original degree on the shore is at least $d_v+q$. Its isolated saving is at least $2d_v-7-2s_v$. Each edge between simultaneous deletions adds two to the sum of the isolated savings.
+
+Define $k_v=l+1$ for $l\ge1$, $k_v=d_v-3$ for a flag of degree at least five and $k_v=0$ for unchanged vertices. The saving for these types is at least $y_v(k_v-s_v)_+$ by integrality. The resulting random term per vertex in \eqref{centered} is bounded by
+\begin{equation}\label{star}
+ y_v\,[d_v-\max(k_v,s_v)].
+\end{equation}
+The deterministic term for $d_v\ge3$ is $(2l+1-d_v)\delta_v$ since a flag or capped type has zero shift. For type $(2,1)$ expression \eqref{star} vanishes.
+
+At type $(2,0)$ write $y_v^0$ for initial selection at the unshifted quantile $p$. The saving is at least $(y_v-y_v^0)(1-s_v)$. Including the deterministic shift $-\delta_v$, the resulting upper estimate is
+\[
+ \E\big[y_v(2-s_v)-(y_v-y_v^0)(1-s_v)\big]-\delta_v
+       =\E[y_v^0(2-s_v)] .
+\]
+Thus the center cutoff for this directed disagreement is $p$. There is no further deterministic shift at degree two.
+
+
+\stitle{Comparing a vertex and its neighbors}\label{comparison}
+
+Pair correlations suffice for the initial ordering. For the deletion rule we compare an entire star. At a center of degree $d$ write $j_i$ for the degree of neighbor $i$ in $K$. Using independent standard normals $X_1,\ldots,X_d$, define
+\begin{equation}\label{model}
+ Z_*=\frac{\sum_i X_i}{\sqrt d},\qquad
+ Z_i=\frac{\sqrt{j_i-1}X_i+\sum_{k\ne i}X_k/\sqrt{d-1}}{\sqrt{j_i}}.
+\end{equation}
+All marginals are standard normal. The center-neighbor correlation is $r_{d j_i}$ from \eqref{corr}. For neighbors $i\ne k$ the correlation is
+\[
+ \frac{(d-2)/(d-1)+(\sqrt{j_i-1}+\sqrt{j_k-1})/\sqrt{d-1}}{\sqrt{j_i j_k}}.
+\]
+
+\begin{lemma}\label{compare}
+Using the vector \eqref{model} in place of the actual walk labels gives an upper bound on the expectation of \eqref{star} up to an error tending uniformly to zero as the walk radius grows. This also holds for directed disagreement.
+\end{lemma}
+\begin{proof}
+Let $\mu_i$ be the endpoint distribution of the walk from the center conditioned on first step $i$. The center law is their uniform mixture. The law starting at $i$ differs in total variation by $O(1/L)$ from the mixture of weight $(j_i-1)/j_i$ on $\mu_i$ and weight $1/(j_i(d-1))$ on each $\mu_k$ with $k\ne i$. Indeed a first step away from the center gives the first law with lengths shifted by one. A first step to the center and then out along $k$ gives the second with lengths shifted oppositely. Only the endpoints of the length ranges are lost. This argument allows later returns to any vertex.
+
+The square-root probability vectors change by $O(1/\sqrt L)$ in Euclidean norm. For any two mixtures with weights $b_i,c_i$, Cauchy--Schwarz at each endpoint gives
+\[
+ \sum_a\sqrt{\Big(\sum_i b_i\mu_i(a)\Big)\Big(\sum_i c_i\mu_i(a)\Big)}
+ \ \ge\ \sum_i\sqrt{b_i c_i}.
+\]
+The right side is the corresponding covariance in \eqref{model}. Thus every actual covariance dominates the model covariance up to a uniform vanishing error.
+
+The Boolean function in \eqref{star} has all mixed second differences nonpositive. For two neighbors use concavity of $d-\max(k_v,s_v)$, and for the center and a neighbor use that this function is nonincreasing. The same holds for directed disagreement. To see the effect on Gaussian expectations, replace threshold indicators by smooth nonincreasing approximations with values in $[0,1]$ and take the multilinear extension of the Boolean function. Its mixed spatial derivatives at distinct coordinates are nonpositive, since each averages Boolean mixed differences and multiplies by two derivatives of the approximations.
+
+Along a segment of positive definite covariance matrices the derivative of the expectation equals the sum over unordered distinct pairs of the corresponding covariance increments times expected mixed derivatives, with diagonals held fixed. This follows by differentiating the Gaussian density and integrating by parts twice. Hence increasing all off-diagonal covariances decreases the expectation. Common independent regularizing noise and a threshold limit give the same conclusion for singular Gaussian laws. For the vanishing covariance errors use compactness in these bounded dimensions. On any convergent subsequence of covariances and quantiles, the indicator expectations converge by continuity of the marginals, also at quantiles zero and one by their tail probabilities. The limiting comparison is exact.
+\end{proof}
+
+\subt{From stars to directed edge terms}
+For an unchanged vertex the term directed to $i$ is the probability of selecting the center and missing $i$ in the model. Use the same rule with center quantile $p$ for type $(2,0)$ and zero for type $(2,1)$. On an edge with both degrees two the correlation is one, so both directed bounds vanish by the nonnegative shifts and the special degree-two formulas.
+
+Consider $d\ge3$ and $k=k_v>0$. Conditional on $Z_*=z$, model neighbor $i$ has the form $r_i z+\sqrt{1-r_i^2}\,R_i$ with $r_i=r_{d j_i}$. The vector $R$ is independent of $Z_*$ and consists of the $X_i$ with their sample mean subtracted and rescaled by $\sqrt{d/(d-1)}$. This follows from \eqref{model} since the coefficient on $X_i$ exceeds that on each other coordinate. Its common off-diagonal correlation is $-1/(d-1)$. Put
+\[
+ T_i(z)=\frac{\Phi^{-1}(P_i)-r_i z}{\sqrt{1-r_i^2}},\qquad
+ S_d(u)=\#\{i:R_i\le u\}.
+\]
+Define
+\[
+ Q_{d,k}(u)=\prob(S_d(u)\ge k),\qquad
+ L_{d,l}(u)=\E[(l+1-S_d(u))_+]/d .
+\]
+At each $z$ take a common lower bound $U$ on all $T_i(z)$, independent of the actual neighbor multiset. We can use the minimum over neighbor degrees $2,\ldots,7$ with neighbor quantile $p$.
+
+If every residual threshold is $U$, the conditional expectation of the bracket in \eqref{star} divided by $d$ is $1-\Phi(U)-L_{d,k-1}(U)$. Raise one threshold at a time to its intended value. When the $i$th residual crosses at $x$, the bracket drops by one if at least $k$ others qualify. Conditional on $R_i=x$, the others have mean $-x/(d-1)$, standard deviation $\sqrt{d(d-2)}/(d-1)$ and standardized correlation $-1/(d-2)$. Requiring the others to be below $U$ therefore lower-bounds this drop probability by $Q_{d-1,k}(((d-1)U+x)/\sqrt{d(d-2)})$.
+
+Hence, at each fixed $z$, an upper bound on the conditional bracket is the sum over neighbors of
+\begin{equation}\label{directed}
+ 1-\Phi(U)-L_{d,k-1}(U)
+ -\int_U^{T_i(z)}\!\!\phi(x)\, Q_{d-1,k}\!\left(\frac{(d-1)U+x}{\sqrt{d(d-2)}}\right)\de x .
+\end{equation}
+Weight by $\phi(z)$ and integrate up to the center threshold. The deterministic shift is separate. No independence of the residuals was used. For numerical purposes we first approximate the integral of the true comparison star by midpoint samples, then use \eqref{directed} at those samples.
+
+\stitle{The certificate and the contradiction}\label{certificate}
+
+For $p\in[.20,.68]$ take grid spacing $.001$ through $.28$, then $.002$ through $.68$. The slope changes at $.28$ and $.52$ are grid points. For each of the 281 grid values and 153 unordered pairs of types the file \fn{edges.txt} gives an upper bound on the sum of both sampled directed terms in units of $10^{-8}$. The numerical appendix proves a midpoint allowance of $.000004$ per incidence, and an interpolation allowance of $.000060$ per vertex between grid values.
+
+Let $F_{uv}(p)$ be the entry divided by $10^8$, plus the deterministic shifts distributed over incident edges. That is, at each endpoint of degree $d\ge3$ add $(2l+1-d)\delta_v/d$. Put $b_v=1$ for flags and zero otherwise, and let $a_v^*=\ind_{\{d_v\ge6\}}$. Define
+\begin{align*}
+ f_{uv}&=b_u/d_u+b_v/d_v,\\
+ Z_{uv}&=a_u^*a_v^*-\tfrac72(a_u^*/d_u+a_v^*/d_v)
+       -.69(1-a_u^*)(1-a_v^*)\omega_{uv}.
+\end{align*}
+The sums of $\omega_{uv},f_{uv},Z_{uv}$ over edges of $K$ are exactly $E,f,Z$.
+
+\parthead{The finite tests.}
+Each row of \fn{multipliers.txt} gives $1000p$ and three nonnegative integers divided by $10^7$ to obtain $\lambda,\mu,\nu$. For every pair of types at this $p$, the rational check in \fn{certificate.py} verifies
+\begin{equation}\label{dual}
+ \lambda\le2p,\qquad
+ F_{uv}(p)\le\lambda\omega_{uv}+\mu f_{uv}+\nu Z_{uv}+10^{-6}.
+\end{equation}
+The multiplier choices are just witnesses. Their verification needs no optimization software. In all 42,993 comparisons the largest positive excess before allowing $10^{-6}$ is at most $51\cdot 10^{-9}$.
+
+Start with $m=1.056$. Each row of \fn{steps.txt} gives $(10000M,1000\rho)$ for one of 56 successive improvements. The last target is $1.501$. Write $e=M-2X$, $B=(2-m)X$ and $J_0=[1-(d_*-1)X-\rho e]/d_*$. For every row the same script checks the crossing conditions, $X<1/2$, $e>.4$, and at both endpoints of \eqref{domain} the inequalities
+\begin{align}
+ J_0 -(.250-.2\rho)e-.008 &>.00049,\label{low}\\
+ J_0 -(.319-.68\rho)e &>.00049,\label{high}\\
+ J_0+p\rho e-\lambda e-\mu B-\nu[B-(1-X)/2]&>.00049.\label{interior}
+\end{align}
+The last test is made at every grid value using the same multipliers at both endpoints. All three left sides are affine in $X$, so these checks cover the entire limiting interval. Lower bounds for their respective minima, rounded down in millionths, are $503,29979,500$.
+
+\subt{Why these tests suffice}
+At a grid value, sum \eqref{dual}, use \eqref{resources}, then add $pN$ from \eqref{centered}. By \eqref{slack}, the term in $R$ is $(\lambda-2p)R\le o(t)$. Thus the expected cost divided by $t$ is at most
+\[
+ -p\rho e+\lambda e+\mu B+\nu[B-(1-X)/2]
+\]
+up to the stated errors and $o(1)$. Here and below the vanishing errors from fixed-radius scores and the chopped edges can be made arbitrarily small by the successive limits in Lemma~\ref{gauss}. Apply the chord bound to the true comparison stars, before their replacement by directed estimates at the endpoints. The term $pN$ is affine. The total fixed error divided by $t$ is at most
+\[
+ .000060+7\cdot .000004+(7/2)\cdot .000001<.000100.
+\]
+By \eqref{interior}, the expected cost stays below $y$ by at least $.00039t-o(t)$ on the whole central interval.
+
+Outside this interval the shifts vanish, and we may ignore the nonnegative deletion savings while keeping the same nested rule. The unmodified estimate at $p$ from Lemma~\ref{gauss} is $pN+k(p)E+o(t)$. For $p\le.2$, \eqref{gain} gives
+\[
+ k(p)-\rho p\le G(.8)+.2(.8-\rho)<.250-.2\rho,\qquad
+ k(p)-2p\le G(2)<.004.
+\]
+For $p\ge.68$ symmetry gives $k(p)\le G(.4)+.4(1-p)<.319$ and $k(p)-2p<0$. Now \eqref{slack}, $-o(t)\le R\le 2t+o(t)$ and \eqref{low}--\eqref{high} suffice. We have therefore obtained an ordering with peak strictly below $y$ for large $t$. Lemma~\ref{peak} completes each induction step, giving $\mathcal P(1.501)$.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm}]
+At the original minimum legal cut, interleave the two reordered peeling lists until the total moved size $u=x+y$ first reaches $\lfloor\sqrt n\rfloor$. Both lists are long enough. Since $7\min(x,y)\ge u/2$ by \eqref{pair}, each of $x,y$ tends to infinity. By \eqref{prefix}, \eqref{pair} and the final weight bound,
+\[
+ e(P_x\cup Q_y)\ \ge\ (1.501+1.5)u+2D(P_x)+2D(Q_y)-o(u)>3u
+\]
+for all sufficiently large members of the sequence. Yet $u\le n/4$ and Lemma~\ref{small} bounds this edge count by $3u-6$. This contradiction excludes any unbounded sequence of exceptions.
+\end{proof}
+
+
+\clearpage\appendix
+\stitle{Error bounds for the Gaussian computation}\label{errors}
+
+The calculations in this appendix concern the comparison vector \eqref{model}. We first bound interpolation in $p$ for a complete star and quadrature in the central variable, also for a complete star. Only at the resulting nodes do we use the directed estimate \eqref{directed}. In particular, no differentiability of a minimum over neighbor types is required.
+
+\subt{Interpolation between quantiles}
+On each grid interval, the cutoffs are affine with slopes $v_i$ at most $2.75$ on $[.20,.28]$ and at most one on $[.28,.68]$. All cutoffs lie between $.20$ and $.68$, so their normal thresholds $t_i$ satisfy $|t_i|<.85$. For example, integrate the alternating lower polynomial $1-x^2/2+x^4/8-x^6/48$ on $[0,.85]$ and use $1/\sqrt{2\pi}>.398$.
+
+Let $F$ denote the expected random term \eqref{star} as a function of the $d+1$ quantiles, without normalization by degree. Each mixed Boolean difference lies in $[-1,0]$. All off-diagonal correlations $r$ exceed $.3$. The center-neighbor minimum is $2\sqrt6/7$. For a pair of neighbors with $d\ge4$ the displayed correlation after \eqref{model} is at least $2/21+2/\sqrt{84}$, using $(j-1)/j\ge1/2$. For $d=3$ the last two terms alone give at least $2/\sqrt{28}$. For $d=2$ one can treat each directed disagreement separately. First perturb by mixing in a small independent standard Gaussian component, normalizing variances to one, so the covariance is positive definite and the bound $.3$ persists.
+
+For $i\ne j$, the mixed derivative $F_{ij}$ equals the expected Boolean mixed difference conditional on the two coordinates attaining $t_i,t_j$, multiplied by the bivariate density divided by $\phi(t_i)\phi(t_j)$. Thus
+\[
+ 0\le-F_{ij}\le
+ \frac{\exp\big(rt_it_j/(1+r)-r^2(t_i-t_j)^2/[2(1-r^2)]\big)}
+ {\sqrt{1-r^2}}.
+\]
+The diagonal identity is
+\[
+ F_{ii}=-\sum_{j\ne i}r_{ij}\frac{\phi(t_j)}{\phi(t_i)}F_{ij}.
+\]
+Indeed $F_i$ is an expectation of the Boolean first difference conditional on coordinate $i$ equaling $t_i$. The other coordinates have means $r_{ij}t_i$ and a fixed conditional covariance. Varying $t_i$ shifts each effective threshold by $-r_{ij}$ times its increment.
+
+The second derivative in $p$ along the cutoffs is therefore
+\begin{align*}
+ \sum_{i<j} F_{ij}\left[2v_iv_j-r_{ij}\left(v_i^2\frac{\phi(t_j)}{\phi(t_i)}
+                  +v_j^2\frac{\phi(t_i)}{\phi(t_j)}\right)\right]
+ \ \ge\ -2\sum_{i<j}v_iv_j(1-r_{ij})|F_{ij}|.
+\end{align*}
+Here $(1-r)|F_{ij}|\le\exp(.85^2/2)\sqrt{.7/1.3}<1.06$. A function with second derivative at least $-C$ lies below its chord plus $C$ times the squared interval length divided by eight. There are at most 28 pairs. Thus the error is below $.000057$ on the first range and $.000030$ on the second. Pass to the unperturbed vector by continuity of expectations. The deterministic shift terms are affine on each interval. Unchanged vertices use $k_v=0$, and the special degree-two case uses two directed disagreements, with the same two-coordinate estimate or exact zero at correlation one. We allow $.000060$ per vertex.
+
+\subt{Midpoint integration}
+For $d\ge3$ fix the quantiles and let $H(z)$ be the conditional expected bracket in \eqref{star} divided by $d$. Let $g(z)=\phi(z)H(z)$. The slopes $\beta_i=-T_i'(z)$ are positive and at most $3+2\sqrt2<6$, by \eqref{corr} and the largest correlation outside $(2,2)$, attained at $(2,3)$. We have $0\le H\le1$ and
+\[
+ H'(z)=\frac1d\sum_i\beta_i\phi(T_i(z))B_i(z)
+\]
+where $B_i(z)$ is the conditional probability that at least $k_v$ others qualify given $R_i=T_i(z)$. For $k_v=0$ use $B_i=1$. The derivative formula follows by moving the residual thresholds as in \eqref{directed}. Distinct residual pairs have nonsingular densities. Each $B_i$ is nonincreasing since all other standardized thresholds $((d-1)T_j(z)+T_i(z))/\sqrt{d(d-2)}$ decrease. Singular conditional joint laws cause no problem because their individual marginals are continuous.
+
+Write $V$ for total variation on the line and $\|\cdot\|$ for the uniform norm. We have $\|\phi\|<.4$, $V(\phi)<.8$, $\|\phi'\|<.25$, $V(\phi')<1$. Since $H$ is nondecreasing and $V(fg)\le\|f\|V(g)+\|g\|V(f)$,
+\[
+ \|H'\|\le2.4,\qquad V(H')\le6(.8+.4)=7.2,\qquad
+ V(g')\le1+.25+.4(7.2)+.8(2.4)=6.05.
+\]
+For a single directed disagreement use $H(z)=1-\Phi(T_i(z))$ and the same bounds. This handles degree two outside the exact pair $(2,2)$.
+
+On a cell of length $\ell$, midpoint error is at most $\ell^2 V_{\rm cell}(g')/8$. Indeed, after subtracting the midpoint value, the two integrals give opposite triangular weights on the derivative, each of absolute integral $\ell^2/8$. The difference of the two weighted averages is at most the oscillation of the derivative there. We integrate up to an upper rounding $v$ of the center threshold since the true integrand is nonnegative. On $[v-7,v]$ use 3500 midpoints with spacing $1/500$. Since $v\le1$, the omitted left tail is at most $\Phi(-6)\le\phi(6)/6<2\cdot10^{-9}$. Total error per incidence is less than
+\[
+ 6.05/(8\cdot500^2)+2\cdot10^{-9}<.0000031.
+\]
+This is an estimate on the complete star divided by $d$. The allowance of $.000004$ per incidence is applied after summing the directed terms at the midpoints.
+
+\stitle{Certified residual tables}\label{residual}
+
+The script \fn{mono_res.py} computes integer tables of $Q,L,\phi,\Phi$. The following details specify how to check the accuracy independently. For $d=2$ the two residuals are negatives of one another, so
+\[
+ Q_{2,1}(x)=\min(1,2\Phi(x)),\qquad Q_{2,2}(x)=\max(0,2\Phi(x)-1).
+\]
+Use $Q_{d,0}=1,\ Q_{d,d+1}=0$. For $d\ge3$ and $1\le k\le d$, differentiating by one threshold at a time and using the conditional law from Section~\ref{comparison} gives
+\begin{equation}\label{qrec}
+ Q'_{d,k}(x)=d\phi(x)\big[Q_{d-1,k-1}(a x)-Q_{d-1,k}(a x)\big],
+ \qquad a=\sqrt{d/(d-2)} .
+\end{equation}
+The bracket is the conditional probability of exactly $k-1$ other crossings. Simultaneous crossings have probability of smaller order. Use symmetry $Q_{d,k}(-x)=1-Q_{d,d-k+1}(x)$ and $L_{d,l}(x)=\sum_{j=1}^{l+1}(1-Q_{d,j}(x))/d$.
+
+\subt{Computing values on the mesh}
+Set $H_0=8192$, $\delta=1/H_0$, $S=10^{24}$ and $A=10^{42}$. Work on $[0,8]$ with mesh $\delta$. The initial normal density is computed using
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239)
+\]
+and 40 alternating terms for each series, with combined error below $10^{-54}$. For the half-mesh density start at $\phi(0)$, use multiplier $\exp(-\delta^2/8)$, and update that multiplier by a factor $\exp(-\delta^2/4)$ after each step. Both exponential arguments in magnitude are below $10^{-8}$, so ten alternating terms suffice. These three initial values, truncated at scale $A$, have errors below $2/A$ each. Since all factors lie in $[0,1]$, the multiplier error grows by at most $3/A$ per step and the density error is at most $4(16H_0+1)^2/A<10^{-29}$. Each density entry at scale $S$ is therefore accurate to $2/S$.
+
+For $x\ge8$ and $1\le k\le d$ the union bound gives $1-Q_{d,k}(x)\le7\phi(8)/8<7\cdot10^{-15}$. Starting from 1 at 8, integrate \eqref{qrec} backwards by Simpson's rule on each cell. The $d=2$ nonconstant tail on this half-line uses derivative $2\phi$. At higher levels evaluate the preceding tails by cubic interpolation on four consecutive nodes, shifting the stencil inward at the ends. The absolute Lagrange weights sum to at most two. In units centered at the leftmost node the only negative coefficient on $[0,1]$ has magnitude $u(1-u)(3-u)/2\le3/8$. On $[1,2]$ the negative endpoint weights have total magnitude $(u-1)(2-u)/2\le1/8$. The last cell follows by reflection. The product of the four distances is at most $9\delta^4$.
+
+\subt{Tracking derivative and table errors}
+Let $b_{d,j}$ bound the absolute derivatives of order $j=0,\ldots,5$ of the level-$d$ tails on the positive half-line, using right derivatives at zero. Take $b_{2,j}$ successively $1,2,2,3,9,34$. Cauchy's estimate on unit disks yields $|\phi^{(r)}|\le .7\,r!$ since the modulus is bounded by $e^{1/2}/\sqrt{2\pi}$. By \eqref{qrec}, take $b_{d,0}=1$ and
+\[
+ b_{d,j}=d\sum_{r=0}^{j-1}\binom{j-1}{r}.7\,r!\,(7/4)^{j-1-r} B_{d-1,j-1-r},
+ \qquad B_{d,0}=1,\quad B_{d,j}=2b_{d,j}\quad(j>0).
+\]
+These numbers are upper bounds since $a\le7/4$. The Simpson error on a length-$\delta$ cell applied to a derivative is bounded by the fifth derivative bound times $\delta^5/2880$.
+
+Let $e_d$ bound the node errors before output rounding. For level two use $e_2=4\cdot10^{-15}$, allowing for the tail $2\phi(8)/8$, Simpson error, density error and division. At a higher level the error in a preceding tail evaluation is at most
+\[
+ f_{d-1}=\max\left\{7\cdot10^{-15},\
+  2e_{d-1}+\frac{9}{24} b_{d-1,4}\delta^4+\frac{100}{S}\right\}.
+\]
+The last term covers interpolating at an argument rounded within $16/S$, using $0\le Q'_{d,k}\le .4d$, and a final integer truncation. The total Simpson weight applied to $\phi$ on any such subinterval is at most $.51$ by the same fourth derivative estimate and $\int_0^\infty\phi=1/2$. The script sums exact integer weighted products before one division. Hence it suffices to take
+\[
+ e_d=10^{-14}+8b_{d,5}\delta^4/2880+1.02d f_{d-1}.
+\]
+Here $10^{-14}$ covers the tail, density rounding and the final truncation. The routine \fn{_check()} verifies $e_d<2\cdot10^{-9}$ up through $d=7$ using rational arithmetic.
+
+On either half-line $|Q''_{d,k}|\le d(.3+.4(7/4).4(d-1))\le14$, since both preceding first derivatives are nonnegative and bounded by $.4(d-1)$. The same second derivative bound applies to $L$. Zero is a mesh node. Thus after rounding the output to units of $10^{-8}$, clipping to $[-8,8]$ and interpolating linearly, the error is at most
+\[
+ 2\cdot10^{-9}+14\delta^2/8+.5\cdot10^{-8}<5\cdot10^{-8}.
+\]
+For $\Phi,\phi$ the bound is $10^{-8}$ using respective second derivative bounds $.3,1.4$. These bounds precede the integer truncation in the caller.
+
+
+\stitle{Integer evaluation and reproduction}\label{integer}
+
+The file \fn{tables.py} supplies the residual tables and coefficients to \fn{integrals.cpp} on the same machine. All stored mesh values and fixed-point arguments in the latter have scale $G_0=10^8$. The 12 ordinary types appear in lexicographic order of $(d,l)$, followed by the five flagged types in order of degree. For the deletion test only, the flag index $-1$ is replaced by $\max(-1,d-4)$. This leaves the shift zero. The taper in Section~\ref{order} has denominator 160 on the quantile grid, so the initial probabilities are exactly representable since $160000$ divides $G_0$.
+
+\subt{Outward bounds on the normal variables}
+The function \fn{tab} uses the exact mesh cell and one truncated interpolation, adding less than one unit to the bounds of Appendix~\ref{residual}. Thus two units suffice for $\Phi,\phi$ and six for $Q,L$. Bisection in \fn{quant} uses a target raised by five units and returns the upper endpoint for a center threshold. For a neighbor it uses the lower endpoint with target lowered by five units. These choices enclose the true quantile since the function value at the returned endpoint is on the indicated side of the altered target. Both endpoints are in $[-1,1]$.
+
+Use the upper threshold at the center, applying the unshifted quantile for a degree-two center. The true random integrand is nonnegative, so extending the upper limit is safe. The 3500 midpoints of Appendix~\ref{errors} are exactly representable. At each midpoint add two units to the density table value.
+
+For center degree $d$ and neighbor degree $j$ other than $(2,2)$, put $u=\sqrt{(d-1)(j-1)}-1$. The residual threshold at center value $z$ and neighbor normal threshold $x$ is
+\[
+ T=\frac{\sqrt{dj}}u x-\frac{\sqrt{d-1}+\sqrt{j-1}}u z.
+\]
+The routine \fn{ab} uses integer square roots at scale $10^{20}$ and checks both coefficients within two units at scale $G_0$. In \fn{loT} sign-dependent choices round both products down, subtracting one unit after division to handle truncation toward zero. All neighbors have cutoff at least $p$, so the minimum using the lower threshold for $p$ and all possible neighbor degrees gives a common $U$. Each individual rounded lower threshold $t$ is at least $U$. Bisection is nondecreasing in the target, and the lower linear estimate in \fn{loT} is nondecreasing in its threshold input.
+
+\subt{Inner integral and sums}
+For $k>0$ and $d\ge3$ the variable \fn{base} bounds $1-\Phi(U)-L_{d,k-1}(U)$ above. The routine \fn{bound} subdivides $[U,t]$ into eight intervals with endpoints rounded down to the integer mesh. This covers a subinterval of the required integration range in \eqref{directed}. On each piece $[a,b]$, evaluate the nondecreasing $Q$ factor at its left endpoint. The multiplier $1/\sqrt{d(d-2)}$ lies between $c/G_0$ and $(c+1)/G_0$ by integer square root. Choose the lower or upper endpoint according to the sign of $(d-1)U+a$, and subtract a unit after division. Subtracting six units in $Q$ and four units in $\Phi(b)-\Phi(a)$ gives lower bounds. Clip both from below at zero, round their product down, and subtract. This preserves the upper bound. Replacing any negative resulting directed term with zero is also safe.
+
+For unchanged centers and the degree-two rules use the directed disagreement formulas of Section~\ref{comparison}. Multiplication by the upper density is rounded up, as is the division of the two accumulated directions by 500. The edge entries have no separate degree-two shift. The other deterministic shifts are added by rational arithmetic in \fn{certificate.py}.
+
+All operands fit signed 64-bit arithmetic. The inputs to \fn{loT} have magnitudes at most $G_0$ and $8G_0$, the coefficients at most $6G_0+2$. The numerator is bounded by $55G_0^2$, and the residual arguments by $55G_0$. Even the product used to evaluate the inner $Q$ argument has magnitude at most $385G_0^2<2^{63}-1$. Interpolation arguments are clipped before array indexing, the interpolation remainder is below $G_0$, and adjacent table entries differ by at most $G_0+2$. Probability and density products have magnitude below $4G_0^2$. Each direction accumulates less than $3500\cdot2G_0$.
+
+\subt{Reproducing the checks}
+From the extracted directory run \fn{python3 verify.py}. Leave assertions enabled. The driver runs three stages.
+\begin{enumerate}
+\item \fn{density.py} verifies the angle bound and first 23 improvements using exact fractions.
+\item \fn{tables.py --check} regenerates the residual tables, compiles the C++17 program in a temporary directory and checks the resulting edge data byte for byte.
+\item \fn{certificate.py} checks the three multipliers per grid point against all edge types, both endpoints of the crossing interval, the tails, the error allowances and the 56 successive targets.
+\end{enumerate}
+The scripts use Python's standard library and a C++17 compiler. They check the finite inequalities without assuming a floating-point optimization result. The separate Lean proof uses its own finite estimates. It proves the theorem directly and does not call these scripts. Its statement appears in \href{https://github.com/siddsg7/friendly-partitions/blob/main/Theorem.lean}{\fn{Theorem.lean}}. OpenAI Codex assisted with the argument, writing, computation and formalization.
+
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{devos} Matt DeVos. \href{https://www.openproblemgarden.org/op/friendly_partitions}{Friendly partitions}. Open Problem Garden.
+\bibitem{ban} Amir Ban and Nati Linial. \href{https://arxiv.org/abs/1307.5246}{Internal partitions of regular graphs}. arXiv:1307.5246.
+\bibitem{lin} Siwei Lin and Qinghou Zeng. \href{https://arxiv.org/abs/2610.19014}{Internal partitions of $5$-regular and $8$-regular graphs}. arXiv:2610.19014.
+\end{thebibliography}
+\end{document}

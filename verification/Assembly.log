@@ -1,0 +1,27 @@
+'PrefixEstimates.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEstimates.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEstimates.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEstimates.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEstimates.stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'PrefixEstimates.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+OMA guard: ok
+'PrefixEstimates.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixEstimates.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'PrefixEstimates.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'PrefixEstimates.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'PrefixEstimates.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'PrefixEstimates.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'PrefixEstimates.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'PrefixEstimates.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+OMA guard: ok
+'TransferProof.graphTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
