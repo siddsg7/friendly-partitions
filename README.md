@@ -25,6 +25,8 @@ lake env python3 verify.py --jobs 4
 
 The script builds all 15 modules and the review file in a new directory under `build/`. It checks the Lean exit status, statement guards and printed axiom reports. It uses no precompiled project files. Use `--jobs 1` or `--jobs 2` on machines with less memory. Each Lean process has a 7,800 MB allocation limit.
 
+The verifier starts the longest numerical check as soon as its inputs are ready. See the [four-worker benchmark](verification/README.md#build-scheduling) for timings and the effect of background load.
+
 The original 15-module run took **29 min 28.4 s** on an Apple Silicon Mac with four concurrent Lean processes, one worker per process, and prebuilt Lean and Mathlib. That time includes the original source checks and assembly, and excludes the later review file and dependency setup. A fresh build on another machine may take longer. The official checker evaluates separate submissions under different constraints.
 
 For a quick comparison with the recorded files, run `python3 verify.py --check-sources`. This command does **not** run Lean. See [verification details](verification/README.md) for the scope of the evidence.

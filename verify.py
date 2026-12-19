@@ -99,8 +99,10 @@ def main():
         check_output(name, log.read_text(encoding="utf-8"))
         print(f"Passed {name} in {time.monotonic()-t:.1f} s", flush=True)
 
-    todo = ["SevenRoot", "SevenBase", "SevenTables", "SevenData", "SevenCheck0",
-            "SevenCheck1", "SevenCheck2", "SevenCheck3", "SevenCheck4", "GuardFull",
+    # Start the longest numerical check as soon as SevenData is ready.
+    # Earlier checks can still use idle workers while waiting for SevenData.
+    todo = ["SevenRoot", "SevenBase", "SevenTables", "SevenData", "SevenCheck4",
+            "SevenCheck0", "SevenCheck1", "SevenCheck2", "SevenCheck3", "GuardFull",
             "TransferLocal", "Basis", "LocalGraph", "Envelope", "Assembly", "Theorem"]
     require(set(todo) == files.keys(), "Unexpected module list")
     finished, running = set(), {}

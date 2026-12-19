@@ -1,0 +1,52 @@
+run,order,module,start_s,finish_s,duration_s
+1,prioritize SevenCheck4,SevenRoot,0.161,27.534,27.4
+1,prioritize SevenCheck4,SevenBase,27.535,312.835,285.3
+1,prioritize SevenCheck4,TransferLocal,27.535,93.51,66.0
+1,prioritize SevenCheck4,Basis,27.535,85.088,57.6
+1,prioritize SevenCheck4,LocalGraph,27.538,56.677,29.1
+1,prioritize SevenCheck4,Envelope,56.679,93.282,36.6
+1,prioritize SevenCheck4,SevenTables,312.836,356.288,43.5
+1,prioritize SevenCheck4,SevenCheck0,312.836,890.622,577.8
+1,prioritize SevenCheck4,SevenCheck1,312.836,863.771,550.9
+1,prioritize SevenCheck4,SevenData,356.289,535.015,178.7
+1,prioritize SevenCheck4,SevenCheck2,356.289,1015.885,659.6
+1,prioritize SevenCheck4,SevenCheck4,535.016,1641.083,1106.1
+1,prioritize SevenCheck4,SevenCheck3,863.772,1535.065,671.3
+1,prioritize SevenCheck4,GuardFull,1641.086,1653.678,12.6
+1,prioritize SevenCheck4,Assembly,1653.679,1659.83,6.2
+1,prioritize SevenCheck4,Theorem,1659.831,1661.342,1.5
+1,prioritize SevenCheck4,total,,,1661.2
+2,v1.0.0,SevenRoot,0.111,3.335,3.2
+2,v1.0.0,SevenBase,3.336,209.299,206.0
+2,v1.0.0,TransferLocal,3.336,47.703,44.4
+2,v1.0.0,Basis,3.336,42.926,39.6
+2,v1.0.0,LocalGraph,3.338,20.903,17.6
+2,v1.0.0,Envelope,20.904,43.71,22.8
+2,v1.0.0,SevenTables,209.301,244.328,35.0
+2,v1.0.0,SevenCheck0,209.302,645.821,436.5
+2,v1.0.0,SevenCheck1,209.302,625.902,416.6
+2,v1.0.0,SevenData,244.329,389.668,145.3
+2,v1.0.0,SevenCheck2,244.33,729.216,484.9
+2,v1.0.0,SevenCheck3,389.669,864.864,475.2
+2,v1.0.0,SevenCheck4,625.904,1370.887,745.0
+2,v1.0.0,GuardFull,1370.888,1387.737,16.8
+2,v1.0.0,Assembly,1387.738,1396.159,8.4
+2,v1.0.0,Theorem,1396.159,1397.631,1.5
+2,v1.0.0,total,,,1397.5
+3,prioritize SevenCheck4,SevenRoot,0.097,2.918,2.8
+3,prioritize SevenCheck4,SevenBase,2.918,205.214,202.3
+3,prioritize SevenCheck4,TransferLocal,2.918,43.526,40.6
+3,prioritize SevenCheck4,Basis,2.919,38.934,36.0
+3,prioritize SevenCheck4,LocalGraph,2.919,18.809,15.9
+3,prioritize SevenCheck4,Envelope,18.81,38.215,19.4
+3,prioritize SevenCheck4,SevenTables,205.215,244.023,38.8
+3,prioritize SevenCheck4,SevenCheck0,205.215,617.707,412.5
+3,prioritize SevenCheck4,SevenCheck1,205.215,603.139,397.9
+3,prioritize SevenCheck4,SevenData,244.024,387.055,143.0
+3,prioritize SevenCheck4,SevenCheck2,244.024,688.995,445.0
+3,prioritize SevenCheck4,SevenCheck4,387.056,1107.732,720.7
+3,prioritize SevenCheck4,SevenCheck3,603.14,986.495,383.4
+3,prioritize SevenCheck4,GuardFull,1107.733,1120.109,12.4
+3,prioritize SevenCheck4,Assembly,1120.109,1125.464,5.4
+3,prioritize SevenCheck4,Theorem,1125.465,1126.881,1.4
+3,prioritize SevenCheck4,total,,,1126.8

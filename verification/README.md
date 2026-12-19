@@ -19,3 +19,21 @@ Start at [Theorem.lean](../Theorem.lean). Its conclusion spells out the comparis
 ```
 
 An axiom report only addresses the formal statement that was proved. Readers should also verify the meaning of the definition and the quantifiers in the expanded statement. No official verdict or independent peer review is claimed.
+
+## Build scheduling
+
+`SevenCheck3` and `SevenCheck4` both depend on `SevenData`. When only one worker is free, [the verifier](../verify.py) now starts the longer check, `SevenCheck4`, first. Other workers can still start any ready module. The Lean sources, dependency checks, statement guards and axiom checks are unchanged.
+
+### Four-worker benchmark
+
+On December 19, 2026, three clean builds ran consecutively on the same Apple Silicon Mac. Each used Lean 4.33.1, the pinned prebuilt dependencies, four Lean processes with one worker each, and a fresh build directory. All three checked the 15 proof modules and `Theorem.lean` and passed all 12 statement guards. The final theorem reported the three axioms shown above.
+
+| Run | Priority | Wait after SevenData for SevenCheck4 | Total |
+|---|---|---:|---:|
+| 1 | SevenCheck4 first, heavier background load | <0.01 s | 27m 41.2s |
+| 2 | [Original order](https://github.com/siddsg7/friendly-partitions/blob/v1.0.0/verify.py) | 236.24 s | 23m 17.5s |
+| 3 | SevenCheck4 first | <0.01 s | 18m 46.8s |
+
+Runs 2 and 3 reached the end of `SevenData` within three seconds of each other. Run 3 finished 4m 30.7s earlier overall. Individual module times also varied with machine load. To estimate the contribution of scheduling alone, replay the four-worker queue using one run’s module durations for both orders. Start the first ready modules in the priority list until all workers are busy, then advance to the next completion and repeat. The estimated savings are 236.3 seconds using run 2 durations and 216.1 seconds using run 3 durations.
+
+[Module timings](schedule.csv) list start and finish offsets from process launch. The verifier reports durations and totals to the nearest tenth of a second, excluding dependency setup. To repeat the measurement, follow the [build instructions](../README.md#rebuild-the-proof) on each revision with `--jobs 4`. The official Left to Solve checker evaluates separate files and uses its own scheduling.
