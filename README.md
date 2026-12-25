@@ -1,18 +1,20 @@
 # Friendly Partitions of Sufficiently Large 7-Regular Graphs
 
-**Sid Gudavalli** · 14 December 2026 · Research draft for review
+**Sid Gudavalli** · [Research draft](paper/degree-seven-proof.pdf) · [Verified by Lean on Left to Solve](https://lefttosolve.com/p/opg-friendly-partitions.R2.H2.R1.H1) · 25 December 2026
 
 **Theorem.** There is an integer $N$ such that every finite simple undirected 7-regular graph on at least $N$ vertices admits a partition into two nonempty parts in which every vertex has at least four neighbors in its own part.
 
-[Read the paper](paper/degree-seven-proof.pdf) · [Inspect the Lean statement](Theorem.lean) · [See the axiom report](verification/Theorem.log)
+[Inspect the Lean statement](Theorem.lean) · [See the axiom report](verification/Theorem.log)
 
 No girth, connectivity, expansion or bipartiteness assumption is needed. The theorem gives no explicit value for $N$. It addresses the degree-seven case of [Matt DeVos’s question](https://www.openproblemgarden.org/op/friendly_partitions). The general question asks about every fixed degree.
 
 ## Verification status
 
-The complete degree-seven theorem passed a local Lean 4.33.1 check. The [15 source modules](lean) match the SHA-256 hashes in the [record of that run](verification/run.json). A separate, short [review file](Theorem.lean) unfolds the claim so its quantifiers and both nonemptiness conditions are visible together. Lean checked it against the resulting theorem. The reported axioms are `propext`, `Classical.choice` and `Quot.sound`.
+On 25 December 2026, [Left to Solve](https://lefttosolve.com/p/opg-friendly-partitions.R2.H2.R1.H1) marked the full degree-seven theorem **“Step proved · checked by Lean here”** and credited [@siddsg7](https://github.com/siddsg7). The site calls it a step because degree seven is one case of the [general conjecture](https://lefttosolve.com/p/opg-friendly-partitions.R2.H2), which remains open.
 
-Independent mathematical review and official Left to Solve verification are pending. [PR #261846](https://github.com/lefttosolve2/open-math-agents/pull/261846) proposes a reduction that isolates the degree-seven statement. It does not contain the full proof. This repository provides a standalone local build.
+[PR #261846](https://github.com/lefttosolve2/open-math-agents/pull/261846) isolated the degree-seven statement as `H1`. [PR #328472](https://github.com/lefttosolve2/open-math-agents/pull/328472) reduced it to smaller claims. Lean checked the reduction and the proofs of all its hypotheses. The [verification guide](verification/README.md) explains how the official record relates to this standalone build.
+
+The paper remains a research draft for independent review.
 
 ## Rebuild the proof
 

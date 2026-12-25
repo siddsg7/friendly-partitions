@@ -8,7 +8,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{navy}Friendly partitions in degree seven}
-\fancyhead[R]{\small\sffamily\color{teal}Research draft \quad 14 December 2026}
+\fancyhead[R]{\small\sffamily\color{teal}Research draft \quad 25 December 2026}
 \fancyfoot[L]{\small\sffamily\color{navy}Computer-assisted proof \enspace / \enspace For review}
 \fancyfoot[R]{\sffamily\color{navy}\thepage}
 \renewcommand{\headrulewidth}{.35pt}
@@ -40,7 +40,7 @@
 
 \thispagestyle{empty}
 \noindent{\sffamily\bfseries\color{teal} GRAPH THEORY \quad / \quad RESEARCH DRAFT FOR REVIEW}\hfill
-{\small\sffamily 14 December 2026}
+{\small\sffamily 25 December 2026}
 \par\vspace{12pt}
 \noindent{\fontsize{25}{29}\selectfont\bfseries\color{navy}Friendly Partitions of Sufficiently\\[2pt]Large 7-Regular Graphs\par}
 \medskip\noindent{\large\sffamily\color{teal}Sid Gudavalli \quad {\normalsize Computer-assisted proof developed with OpenAI Codex}}
@@ -60,7 +60,7 @@ We start at a cut of least width among cuts whose two sides can each be peeled b
 The initial bound uses pairs of Gaussian variables. The decisive improvement compares the joint law at a vertex and all its neighbors, then delays selected vertices that have too few selected neighbors. Three graph counts suffice to sum the resulting estimates. This argument needs no assumption about girth, connectivity or spectral expansion.
 
 \subt{Status and reproducibility}
-The theorem gives no explicit $n_0$. A separate Lean 4 proof of the theorem passed local checks. Independent review and Left to Solve verification are pending. The \href{https://github.com/siddsg7/friendly-partitions}{project repository} contains both the formal proof and the numerical certificate for this paper.
+The theorem gives no explicit $n_0$. On 25 December 2026, \href{https://lefttosolve.com/p/opg-friendly-partitions.R2.H2.R1.H1}{Left to Solve} verified a Lean 4 proof of the full degree-seven theorem. This draft remains open for independent review. The \href{https://github.com/siddsg7/friendly-partitions}{project repository} contains both the formal proof and the numerical certificate for this paper.
 
 \newpage
 \stitle{The cut and its two orders}\label{sec:cut}

@@ -1,5 +1,15 @@
 # Checking the claim
 
+## Official verification
+
+On 25 December 2026, Left to Solve recorded [`opg-friendly-partitions.R2.H2.R1.H1`](https://lefttosolve.com/p/opg-friendly-partitions.R2.H2.R1.H1) as proved by [@siddsg7](https://github.com/siddsg7). Compare the [official definition of `H1`](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/opg-friendly-partitions.R2.H2.R1.lean#L21-L24) with the statement below. It quantifies over all sufficiently large finite simple 7-regular graphs.
+
+The [degree-seven reduction](https://github.com/lefttosolve2/open-math-agents/pull/328472) proves the theorem from smaller claims. Left to Solve checked the submissions separately and closed the reduction when all the claims were proved. The last was [Falling 2](https://github.com/lefttosolve2/open-math-agents/pull/359174), which passed its [Lean check](https://github.com/lefttosolve2/open-math-agents/actions/runs/51726081824).
+
+## Standalone proof
+
+This repository builds the same theorem from 15 modules using Lean 4.33.1. The logs and source hashes here describe the local build. The official submissions use a different file layout.
+
 Start at [Theorem.lean](../Theorem.lean). Its conclusion spells out the comparison between neighbors on the same side and neighbors on the opposite side. Because every degree is seven, these two counts add to seven, and the comparison is equivalent to having at least four neighbors on the same side.
 
 1. [SevenRoot](../lean/SevenRoot.lean#L45-L63) defines the partition and the degree-seven target. The reduction names are long because they encode the path from the parent problem. The file includes just the needed definitions. The general conjecture is never assumed.
@@ -18,7 +28,7 @@ Start at [Theorem.lean](../Theorem.lean). Its conclusion spells out the comparis
 'friendly_partitions_degree_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-An axiom report only addresses the formal statement that was proved. Readers should also verify the meaning of the definition and the quantifiers in the expanded statement. No official verdict or independent peer review is claimed.
+An axiom report only addresses the formal statement that was proved. Readers should also verify the meaning of the definition and the quantifiers in the expanded statement. The paper remains open for independent review.
 
 ## Build scheduling
 
